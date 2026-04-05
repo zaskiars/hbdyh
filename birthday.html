@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>✨ Happy 20th Birthday! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff9f0 0%, #ffe6f0 100%);
+            font-family: 'Quicksand', 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .blob {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255,183,197,0.4) 0%, rgba(255,218,193,0.2) 100%);
+            border-radius: 70% 30% 60% 40% / 40% 50% 50% 60%;
+            filter: blur(60px);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatBlob 20s infinite alternate ease-in-out;
+        }
+
+        .blob2 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(186,220,255,0.35) 0%, rgba(255,200,230,0.2) 100%);
+            bottom: -50px;
+            right: -80px;
+            animation-duration: 25s;
+        }
+
+        .blob1 {
+            top: -100px;
+            left: -80px;
+            animation-duration: 18s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(40px, 40px) rotate(8deg); }
+        }
+
+        .birthday-card {
+            position: relative;
+            z-index: 10;
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 56px;
+            box-shadow: 0 25px 45px rgba(255, 105, 180, 0.15), 0 0 0 1px rgba(255,255,240,0.6);
+            overflow: hidden;
+            padding: 28px 24px 42px;
+            transition: transform 0.3s ease;
+            text-align: center;
+            border: 1px solid rgba(255,255,245,0.9);
+        }
+
+        .birthday-card:hover {
+            transform: scale(1.01);
+        }
+
+        .star-badge {
+            display: inline-flex;
+            background: #fde68a;
+            padding: 6px 18px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #b45309;
+            margin-bottom: 18px;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .star-badge i {
+            font-size: 0.9rem;
+        }
+
+        .nama-teman {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF8A8A, #FFB77C, #F9A8D4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 10px 0 8px;
+            letter-spacing: -1px;
+            display: inline-block;
+            animation: popIn 0.6s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); letter-spacing: 2px; }
+            100% { opacity: 1; transform: scale(1); letter-spacing: -1px; }
+        }
+
+        .age-tag {
+            background: #fffbeb;
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #b45309;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            border: 1px solid #ffdfb8;
+        }
+
+        .message-box {
+            background: rgba(255,248,235,0.6);
+            border-radius: 48px;
+            padding: 20px 24px;
+            margin: 18px 0 25px;
+            font-size: 1.05rem;
+            line-height: 1.45;
+            color: #4b2e1e;
+            font-weight: 500;
+            border: 1px solid rgba(255,215,180,0.8);
+            box-shadow: 0 6px 14px rgba(255,140,100,0.08);
+            backdrop-filter: blur(4px);
+        }
+
+        .message-box p {
+            margin-bottom: 12px;
+        }
+
+        .message-box i {
+            color: #ff90b5;
+            margin: 0 4px;
+        }
+
+        .polaroid-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin: 30px 0 30px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 20px 10px;
+            border-radius: 20px;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+            width: 110px;
+            transition: all 0.25s ease;
+            transform: rotate(0deg);
+            cursor: pointer;
+        }
+
+        .polaroid:nth-child(1) { transform: rotate(-3deg); }
+        .polaroid:nth-child(2) { transform: rotate(2deg); }
+        .polaroid:nth-child(3) { transform: rotate(-1deg); }
+        .polaroid:hover {
+            transform: translateY(-8px) rotate(0deg);
+            box-shadow: 0 22px 28px rgba(255, 105, 180, 0.2);
+        }
+
+        .polaroid-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(145deg, #ffe6d5, #ffc4a4);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #b85c1a;
+        }
+
+        .polaroid p {
+            font-size: 0.7rem;
+            margin-top: 10px;
+            font-weight: 600;
+            color: #a1552c;
+            text-align: center;
+        }
+
+        .wish-button {
+            background: linear-gradient(110deg, #ffb347, #ff6e7f);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 20px rgba(255, 80, 120, 0.3);
+            margin: 10px 0 8px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .wish-button:active {
+            transform: scale(0.96);
+        }
+
+        .music-player {
+            background: rgba(250, 240, 225, 0.7);
+            border-radius: 100px;
+            padding: 5px 15px 5px 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,200,170,0.9);
+        }
+
+        .music-icon {
+            color: #ff7f7f;
+            font-size: 1.1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; text-shadow: 0 0 0px pink; }
+            100% { opacity: 1; text-shadow: 0 0 5px #ffb7c5; }
+        }
+
+        .music-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a1623a;
+        }
+
+        .toggle-music {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #d95b5b;
+            transition: 0.1s;
+        }
+
+        .footer-hashtag {
+            margin-top: 32px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #c47c5e;
+            letter-spacing: -0.2px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+        }
+
+        .floating-balloon {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+            z-index: 999;
+            animation: floatUp 1s ease-out forwards;
+        }
+
+        @media (max-width: 480px) {
+            .birthday-card { padding: 20px 18px 32px; }
+            .nama-teman { font-size: 2.4rem; }
+            .polaroid { width: 85px; }
+            .polaroid-img { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<div class="birthday-card">
+    <div class="star-badge">
+        <i class="fa-regular fa-star"></i> <span>it's ur day</span> <i class="fa-regular fa-star"></i>
+    </div>
+    
+    <div class="nama-teman" id="namaTeman">TANE✨</div>
+    <div class="age-tag">
+        <i class="fa-regular fa-heart"></i>  Welcome to 20s HO  <i class="fa-regular fa-heart"></i>
+    </div>
+
+    <div class="message-box">
+        <p>🌸 </strong> HAPPY 20TH BIRTHDAY YOUNG QUEEN!</strong> 🌸</p>
+        <p>Welcome to the <strong>20s club</strong>! 🎂 <i class="fa-regular fa-face-grin-hearts"></i><br>
+        new decade, new era, same iconic you ✨<br>
+        your 20s are gonna be <strong>legendary</strong>, trust the process, be better, and stay unbothered! 💅🏻</p>
+        <p>— martin's gf, periodt.</p>
+    </div>
+
+    <div class="polaroid-row">
+        <div class="polaroid">
+            <div class="polaroid-img">🎂</div>
+            <p>level 20</p>
+        </div>
+        <div class="polaroid">
+            <div class="polaroid-img">🎈</div>
+            <p>not a teenager anymore</p>
+        </div>
+        <div class="polaroid">
+            <div class="polaroid-img">💖</div>
+            <p>wish lot of love coming to u</p>
+        </div>
+    </div>
+
+    <button class="wish-button" id="wishBtn">
+        <i class="fa-regular fa-gem"></i>  Send virtual wish  <i class="fa-regular fa-heart"></i>
+    </button>
+
+    <div class="music-player">
+        <i class="fa-solid fa-headphones music-icon"></i>
+        <span class="music-text">✨ 20s playlist ✨</span>
+        <button id="musicToggle" class="toggle-music"><i class="fa-solid fa-play"></i></button>
+    </div>
+
+    <div class="footer-hashtag">
+        <span>#happy20seasons</span>
+        <span>✨ #enjoyurday ✨</span>
+        <span>🍰 #slayyyy</span>
+    </div>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+    <!-- Lagu yang berhubungan dengan usia 20 tahun: "20 Something" by SZA (instrumental vibe) -->
+    <!-- Menggunakan lagu bebas royalti dengan vibe usia 20an yang aesthetic -->
+    <source src="SZA 20 Something.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // Ganti dengan nama temanmu
+    const friendName = "TANE✨";
+    document.getElementById("namaTeman").innerHTML = friendName;
+    
+    // BALLOON + CONFETTI ANIMATION
+    function createBalloon(x, y) {
+        const balloon = document.createElement('div');
+        balloon.classList.add('floating-balloon');
+        const emojis = ['🎈', '🎂', '🎁', '💖', '✨', '🌸', '🎀', '🦋', '💫', '⭐'];
+        balloon.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        balloon.style.left = x + 'px';
+        balloon.style.top = y + 'px';
+        balloon.style.fontSize = (Math.random() * 1.5 + 1.2) + 'rem';
+        document.body.appendChild(balloon);
+        setTimeout(() => { balloon.remove(); }, 1000);
+    }
+    
+    function launchConfetti() {
+        const canvas = document.createElement('canvas');
+        canvas.style.position = 'fixed';
+        canvas.style.top = '0';
+        canvas.style.left = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.zIndex = '1000';
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        let particles = [];
+        const colors = ['#ff9a9e', '#fad0c4', '#fad961', '#ffb7b2', '#ffd6a5', '#c0e0ff', '#d4b8ff', '#ffcc88'];
+        for(let i = 0; i < 150; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                size: Math.random() * 6 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speedY: Math.random() * 6 + 5,
+                speedX: (Math.random() - 0.5) * 2,
+                rotation: Math.random() * 360,
+            });
+        }
+        
+        let animationId;
+        let startTime = performance.now();
+        function drawConfetti(now) {
+            if (now - startTime > 2500) {
+                cancelAnimationFrame(animationId);
+                canvas.remove();
+                return;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for(let p of particles) {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctx.restore();
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += 8;
+                if(p.y > canvas.height + 30) {
+                    p.y = -30;
+                    p.x = Math.random() * canvas.width;
+                }
+                if(p.x > canvas.width + 30) p.x = -30;
+                if(p.x < -30) p.x = canvas.width + 30;
+            }
+            animationId = requestAnimationFrame(drawConfetti);
+        }
+        animationId = requestAnimationFrame(drawConfetti);
+    }
+    
+    // TOMBOL WISH
+    const wishBtn = document.getElementById('wishBtn');
+    wishBtn.addEventListener('click', (e) => {
+        const rect = wishBtn.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        for(let i=0; i<20; i++) {
+            const offsetX = (Math.random() - 0.5) * 100;
+            const offsetY = (Math.random() - 0.5) * 70;
+            createBalloon(centerX + offsetX, centerY + offsetY);
+        }
+        launchConfetti();
+        
+        const toast = document.createElement('div');
+        toast.innerText = '🎉 Happy 20th Birthday! Wishing you the best decade yet! 🎂';
+        toast.style.position = 'fixed';
+        toast.style.bottom = '30px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = '#fff0e0';
+        toast.style.color = '#bd6b42';
+        toast.style.padding = '12px 24px';
+        toast.style.borderRadius = '60px';
+        toast.style.fontWeight = 'bold';
+        toast.style.backdropFilter = 'blur(12px)';
+        toast.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+        toast.style.zIndex = '2000';
+        toast.style.fontFamily = "'Quicksand', sans-serif";
+        toast.style.border = '1px solid #ffcbad';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    });
+    
+    // MUSIC PLAYER
+    const audio = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+    
+    musicToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!isPlaying) {
+            audio.play().then(() => {
+                isPlaying = true;
+                musicToggleBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            }).catch(err => {
+                console.log("playback error", err);
+            });
+        } else {
+            audio.pause();
+            isPlaying = false;
+            musicToggleBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        }
+    });
+    
+    audio.volume = 0.3;
+    
+    // KLIK POLAROID JUGA BISA KELUARIN BALON
+    const polaroids = document.querySelectorAll('.polaroid');
+    polaroids.forEach(pol => {
+        pol.addEventListener('click', (e) => {
+            const rect = pol.getBoundingClientRect();
+            for(let i=0;i<8;i++){
+                createBalloon(rect.left + rect.width/2 + (Math.random()-0.5)*40, rect.top + 10);
+            }
+            pol.style.transform = "scale(0.98)";
+            setTimeout(()=> pol.style.transform = "", 150);
+        });
+    });
+    
+    // DOUBLE KLIK NAMA BUAT EDIT
+    const namaSpan = document.getElementById('namaTeman');
+    namaSpan.addEventListener('dblclick', () => {
+        const newName = prompt("Edit nama bestie kamu:", friendName);
+        if(newName && newName.trim() !== "") {
+            namaSpan.innerHTML = newName.trim() + " ✨";
+        }
+    });
+</script>
+</body>
+</html>
